@@ -6,9 +6,19 @@ data and rollback. Installation results appear in GitHub Deployments (`local-cd`
 
 [![AppSec CI](https://github.com/Sera5imSec/realworld-appsec-private/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sera5imSec/realworld-appsec-private/actions/workflows/ci.yml)
 
-This research extension to the [Go/Gin RealWorld example](https://github.com/gothinkster/golang-gin-realworld-example-app) turns source-linked security rules into executable GitHub Actions checks. The default branch contains **30 boundary matrices and 159 HTTP scenarios** across the application's 19 canonical API routes. Each matrix has a normal control, a negative case, an observable result, and a representative sensitivity check using a disposable source change.
+This research extension to the [Go/Gin RealWorld example](https://github.com/gothinkster/golang-gin-realworld-example-app) turns source-linked security rules into executable GitHub Actions checks. The default branch contains **32 boundary matrices and 164 HTTP/SQLite scenarios** across the application's 19 canonical API routes. Each matrix has a normal control, a negative case, an observable result, and a representative sensitivity check using a disposable source change.
 
 The CI gate runs alongside Go tests, API tests, lint, and scanning. Six reviewed local deviations remain visible as `KNOWN_FAIL`; new or changed results fail the gate. The [matrix documentation](security/README.md), [catalog](security/matrices/catalog.json), and [policy](security/POLICY.md) describe the exact scope and evidence rules. These results concern the source checkout and synthetic test data, not a deployed service.
+
+## Boundary graph
+
+![RealWorld AppSec boundary graph](security/assets/boundary-matrix-graph.png)
+
+The 32 large nodes are boundary matrices. Each green dot is one normal-control
+scenario and each pink dot is one negative scenario from the
+[catalog](security/matrices/catalog.json): 164 dots in total, without individual
+scenario labels on the image. Gray links show adjacent boundaries. These are
+local source-linked checks, not a deployed service.
 
 The [pagination experiment](https://github.com/Sera5imSec/realworld-appsec-private/tree/experiment/resource-pagination-whitespace) adds one scenario (160 total). A separate [controlled regression](https://github.com/Sera5imSec/realworld-appsec-private/actions/runs/41478246898) changed the article tag limit, failed `RW-RESOURCE-01-N02`, and [passed after the change was reverted](https://github.com/Sera5imSec/realworld-appsec-private/actions/runs/41478756085).
 
