@@ -14,11 +14,11 @@ The CI gate runs alongside Go tests, API tests, lint, and scanning. Six reviewed
 
 ![RealWorld AppSec boundary graph](security/assets/boundary-matrix-graph.png)
 
-The 32 large nodes are boundary matrices. Each green dot is one normal-control
-scenario and each pink dot is one negative scenario from the
-[catalog](security/matrices/catalog.json): 164 dots in total, without individual
-scenario labels on the image. Gray links show adjacent boundaries. These are
-local source-linked checks, not a deployed service.
+The graph shows 32 boundary matrices and 164 scenarios. Each large node is a
+rule at an application boundary. Each small dot is a scenario probing that
+rule: green for behavior that should pass, pink for behavior the rule must
+reject. Colored lines connect scenarios to their matrix; gray lines connect
+related boundaries.
 
 The [pagination experiment](https://github.com/Sera5imSec/realworld-appsec-private/tree/experiment/resource-pagination-whitespace) adds one scenario (160 total). A separate [controlled regression](https://github.com/Sera5imSec/realworld-appsec-private/actions/runs/41478246898) changed the article tag limit, failed `RW-RESOURCE-01-N02`, and [passed after the change was reverted](https://github.com/Sera5imSec/realworld-appsec-private/actions/runs/41478756085).
 
